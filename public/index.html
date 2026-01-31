@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Soccer Predictor & Betting</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>⚽ Live Soccer Predictor</h1>
+        <div id="balance-display">Balance: $<span id="balance">1000</span></div>
+    </header>
+
+    <main>
+        <section id="live-section">
+            <h2>🔴 Live Matches</h2>
+            <div id="live-matches" class="match-grid"></div>
+        </section>
+
+        <section id="upcoming-section">
+            <h2>📅 Upcoming Matches</h2>
+            <div id="upcoming-matches" class="match-grid"></div>
+        </section>
+    </main>
+
+    <!-- Betting Modal -->
+    <div id="bet-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modal-match-title">Match Title</h3>
+            <p><strong>Prediction:</strong> <span id="modal-prediction"></span></p>
+
+            <div class="bet-form">
+                <label for="market-select">Market:</label>
+                <select id="market-select">
+                    <option value="winner">Winner</option>
+                    <option value="goals">Over/Under 2.5</option>
+                    <option value="btts">Both Teams to Score</option>
+                </select>
+
+                <label for="selection-select">Selection:</label>
+                <select id="selection-select">
+                    <!-- Populated dynamically -->
+                </select>
+
+                <label for="stake-input">Stake ($):</label>
+                <input type="number" id="stake-input" value="10" min="1">
+
+                <button id="place-bet-btn">Place Bet</button>
+            </div>
+            <div id="bet-result"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
